@@ -1,6 +1,7 @@
 import pygame
 from constants import *
 from logger import log_state
+from player import Player
 
 def main():
     # Logging
@@ -11,6 +12,16 @@ def main():
     # Start pygame and GUI
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+    # Set up clock
+    clock = pygame.time.Clock()
+    dt = 0.0
+    FPS = 60
+
+    # Set up player
+    x = SCREEN_WIDTH / 2
+    y = SCREEN_HEIGHT / 2
+    player = Player(x, y)
 
     # Game loop
     while True:
@@ -23,10 +34,13 @@ def main():
 
             # Game loop logic
             screen.fill("black")
+            player.update(dt)
+            player.draw(screen)
 
             # Update display
             pygame.display.flip()
 
+        dt = clock.tick(FPS) / 1000
 
 if __name__ == "__main__":
     main()

@@ -18,6 +18,12 @@ def main():
     dt = 0.0
     FPS = 60
 
+    # Groups
+    updatable = pygame.sprite.Group()
+    drawable =  pygame.sprite.Group()
+
+    Player.containers = (updatable, drawable)
+
     # Set up player
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2
@@ -34,8 +40,9 @@ def main():
 
             # Game loop logic
             screen.fill("black")
-            player.update(dt)
-            player.draw(screen)
+            updatable.update(dt)
+            for obj in updatable:
+                obj.draw(screen)
 
             # Update display
             pygame.display.flip()
